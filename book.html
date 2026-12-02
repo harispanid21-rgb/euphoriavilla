@@ -166,6 +166,23 @@
                                 <textarea name="Message" rows="4" placeholder="Special requests, questions..." class="form-input resize-none"></textarea>
                             </div>
 
+                            <div class="border border-gray-200 bg-gray-50 p-4">
+                                <p class="text-[9px] font-black uppercase tracking-widest text-gray-400 mb-3">House Rules</p>
+                                <ul class="text-xs text-gray-600 space-y-2 list-disc pl-4 leading-relaxed">
+                                    <li>Maximum guests are 6.</li>
+                                    <li>Pets are not allowed.</li>
+                                    <li>The property is strictly reserved for residential use only. Any form of commercial activity is prohibited.</li>
+                                    <li>Cryptocurrency mining, use of high-energy-consuming equipment, or any activity that may overload the electrical system is strictly forbidden.</li>
+                                    <li>Parties, events, or any form of gathering exceeding the number of registered guests are not allowed under any circumstances.</li>
+                                    <li>Smoking is strictly prohibited inside the villa.</li>
+                                    <li>Guests are expected to respect the peaceful and private nature of the property.</li>
+                                </ul>
+                                <label class="flex items-start gap-3 mt-4 cursor-pointer text-xs text-gray-700 font-semibold">
+                                    <input type="checkbox" name="House Rules Accepted" value="Yes" required class="mt-0.5 h-4 w-4 shrink-0 accent-[#000080]">
+                                    <span>I have read and accept the house rules above. *</span>
+                                </label>
+                            </div>
+
                             <p id="form-error" class="hidden text-red-500 text-xs">Something went wrong. Please try again.</p>
 
                             <button type="submit" id="submit-btn" disabled
