@@ -48,6 +48,9 @@ a{touch-action:manipulation}
     });
   }
   function linkItem(x){
+    if(typeof x === 'object' && x.img){
+      return safe(x.before)+' <img src="'+x.img+'" alt="'+safe(x.alt)+'" style="height:34px;vertical-align:middle;margin:0 4px"> '+safe(x.after||'');
+    }
     if(typeof x === 'object' && x.href){
       return '<a href="'+x.href+'" target="_blank" rel="noopener">'+safe(x.text)+'</a>';
     }
@@ -59,7 +62,8 @@ a{touch-action:manipulation}
       ['wifi','≋','Wi‑Fi','Network details & password'],
       ['entry','⚿','Entry & Access','How to enter & use the keys'],
       ['contacts','◎','Contacts','Important contacts & numbers'],
-      ['garage','▤','Garage Doors','How to open the garage doors']
+      ['garage','▤','Garage Doors','How to open the garage doors'],
+      ['alarm','<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/></svg>','Alarm System','How to arm and disarm the alarm']
     ]},
     help:{title:'Need Immediate Help?',intro:'Contact us anytime during your stay.',items:[
       ['contacts','☏','Call Tony / Silia','Host and co-host contacts'],
@@ -76,6 +80,7 @@ a{touch-action:manipulation}
     ]},
     safety:{title:'Safety & Help',intro:'Important safety information and emergency assistance during your stay.',items:[
       ['safety-main','⛨','First Aid & Safety','Safety kit, fire safety and electrical panel'],
+      ['alarm','<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/></svg>','Alarm System','How to arm and disarm the alarm'],
       ['emergency','+','Emergency Contacts','Host, co-host and emergency numbers']
     ]},
     local:{title:'Local Guide',intro:'Useful nearby shops and curated local experiences around Lagonisi.',items:[
@@ -98,6 +103,12 @@ a{touch-action:manipulation}
       ['Co‑Host / Manager',[{text:'Silia — +30 6951638967',href:'tel:+306951638967'}]]
     ]},
     garage:{title:'Garage Doors',intro:'How to use the garage doors.',blocks:[['Garage Doors',['Press A or B on the control according to the letters shown on the garage doors.']]]},
+    alarm:{title:'Alarm System',intro:'The villa is protected by a Versa Control alarm.',blocks:[
+      ['When You Leave The Villa (Full Alarm)',['Enter your code on the keypad.',{before:'Press',img:'images/alarm/full.png',alt:'Full alarm key',after:'key.'},'You will hear beeps and the exit countdown will start.','Leave the villa and close the door within 40 seconds, before the countdown ends.','When the countdown is over, the alarm is ON.']],
+      ['When You Stay In The Villa (Night Mode)',['Enter your code on the keypad.',{before:'Press',img:'images/alarm/night.png',alt:'Night mode key',after:'key.'},'The alarm is ON in night mode, designed for when you are inside the villa.']],
+      ['When You Enter The Villa (Disarm)',['The 40-second entry countdown starts as soon as you open the door and the keypad beeps.',{before:'Enter your code and press',img:'images/alarm/disarm.png',alt:'Disarm key',after:'key before the countdown ends.'},'The alarm is now OFF.']],
+      ['If The Alarm Sounds By Mistake',[{before:'Do not panic. Enter your code and press',img:'images/alarm/disarm.png',alt:'Disarm key',after:'key to stop the alarm.'},'If you need help, call the Villa Host.']]
+    ]},
     lights:{title:'Lights',intro:'Indoor and outdoor lighting instructions for a comfortable stay.',blocks:[
       ['Main Living Area',['The main lighting switches are located next to the villa entrance.','Additional ambient lighting is controlled from the living room side panels.']],
       ['Ceiling LED',['The ceiling LED supports dimming with the remote control.']],
