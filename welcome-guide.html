@@ -52,7 +52,7 @@ a{touch-action:manipulation}
       return safe(x.before)+' <img src="'+x.img+'" alt="'+safe(x.alt)+'" style="height:34px;vertical-align:middle;margin:0 4px"> '+safe(x.after||'');
     }
     if(typeof x === 'object' && x.href){
-      return '<a href="'+x.href+'" target="_blank" rel="noopener">'+safe(x.text)+'</a>';
+      return safe(x.before||'')+'<a href="'+x.href+'" target="_blank" rel="noopener">'+safe(x.text)+'</a>'+safe(x.after||'');
     }
     return safe(x);
   }
@@ -180,7 +180,11 @@ a{touch-action:manipulation}
       ['Quiet Hours',['15:00–17:30 & 23:00–07:00.']],
       ['Smoking',['Smoking is allowed only in outdoor areas.']],
       ['Pool',['Use the pool at your own risk.','Please do not run around the pool area.','Diving is not allowed.']],
-      ['BBQ & Garden',['Do not use the BBQ during strong winds due to fire risk.','Please keep the water hose nearby and ready for use.','Clean after use.']],
+      ['BBQ & Garden',['For your safety and the protection of the surrounding environment, please strictly observe the following rules.']],
+      ['General BBQ Rules',['Do not use either BBQ during strong winds or when local fire restrictions prohibit its use.','Never leave the BBQ unattended while in use.','Keep the garden water hose nearby and ready for use.','Keep children and flammable materials away from the BBQ.']],
+      ['Charcoal BBQ',['The use of charcoal is strictly prohibited when the official Fire Risk Index is Category 4 (Very High) or Category 5 (Extreme), or whenever additional fire restrictions are in force.',{before:'Check the official daily ',text:'Fire Risk Map',href:'https://civilprotection.gov.gr/en',after:' before lighting the charcoal BBQ.'},'Never use petrol, alcohol or other flammable liquids to ignite the charcoal.','Ensure all charcoal and embers are completely extinguished after use.','Never dispose of hot ashes or charcoal in rubbish bins or anywhere in the garden.']],
+      ['Gas BBQ',['Use the gas BBQ only when permitted by applicable fire restrictions.','After each use, always close the gas cylinder valve first, then turn all BBQ burner control knobs to the OFF position, in accordance with the manufacturer’s instructions.','Never leave the gas cylinder valve open when the BBQ is not in use.','If you smell gas, stop using the BBQ immediately, shut off the gas supply if safe to do so, and contact the property management.']],
+      ['BBQ Important Notice',['Failure to comply with applicable fire safety regulations may result in substantial administrative fines imposed by the Greek authorities.']],
       ['Visitors & Events',['Visitors not included in the booking are not allowed.','No parties or events allowed.','Maximum number of guests: 6 persons.']],
       ['Important Notice',['⚠️ Any violation of the above rules may result in immediate cancellation of the booking and charges for damages.']]
     ]}
