@@ -278,9 +278,10 @@ function drawCal() {
         const inRange = selection.length > 1 && selection.includes(key) && !isEndpoint;
         const price = dayPrices[key] || DEFAULT_RATE;
         const checkoutOnly = !isPast && isBooked && canCheckOutOn(key);
+        const isCheckIn = !isPast && isBooked && !bookedSet.has(prevKey(key));
 
         const day = document.createElement('div');
-        day.className = `cal-day ${(isPast || isBooked) && !checkoutOnly ? 'booked' : ''} ${checkoutOnly ? 'checkout-only' : ''} ${isEndpoint ? 'selected' : ''} ${inRange ? 'in-range' : ''}`;
+        day.className = `cal-day ${(isPast || isBooked) && !isCheckIn ? 'booked' : ''} ${isCheckIn ? 'checkin-day' : ''} ${checkoutOnly ? 'checkout-only' : ''} ${isEndpoint ? 'selected' : ''} ${inRange ? 'in-range' : ''}`;
         day.innerHTML = `<span>${d}</span>${!isPast && !isBooked ? `<span class="day-price">€${price}</span>` : ''}`;
 
         if (checkoutOnly) day.title = 'Available as check-out day';
