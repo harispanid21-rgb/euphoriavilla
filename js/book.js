@@ -277,14 +277,40 @@ function drawCal() {
         const isEndpoint = selection[0] === key || selection[selection.length - 1] === key;
         const inRange = selection.length > 1 && selection.includes(key) && !isEndpoint;
         const price = dayPrices[key] || DEFAULT_RATE;
+        const checkoutOnly = !isPast && isBooked && canCheckOutOn(key);
 
         const day = document.createElement('div');
-        day.className = `cal-day ${isPast || isBooked ? 'booked' : ''} ${isEndpoint ? 'selected' : ''} ${inRange ? 'in-range' : ''}`;
+        day.className = `cal-day ${(isPast || isBooked) && !checkoutOnly ? 'booked' : ''} ${checkoutOnly ? 'checkout-only' : ''} ${isEndpoint ? 'selected' : ''} ${inRange ? 'in-range' : ''}`;
         day.innerHTML = `<span>${d}</span>${!isPast && !isBooked ? `<span class="day-price">€${price}</span>` : ''}`;
 
-        if (!isPast && !isBooked) day.onclick = () => selectDate(key, d, price);
+        if (checkoutOnly) day.title = 'Available as check-out day';
+        if ((!isPast && !isBooked) || checkoutOnly) day.onclick = () => selectDate(key, d, price);
         grid.appendChild(day);
     }
+}
+
+function keyToDate(key) {
+    const [y, m, d] = key.split('-').map(Number);
+    return new Date(y, m, d);
+}
+
+function prevKey(key) {
+    const dt = keyToDate(key);
+    dt.setDate(dt.getDate() - 1);
+    return dateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+}
+
+// A booked day whose previous night is free is another guest's check-in day,
+// so it can be used as our check-out day (same-day turnover).
+function canCheckOutOn(key) {
+    if (selection.length !== 1 || !bookedSet.has(key) || bookedSet.has(prevKey(key))) return false;
+    const start = keyToDate(selection[0]);
+    const end = keyToDate(key);
+    if (end <= start) return false;
+    for (let c = new Date(start); c < end; c.setDate(c.getDate() + 1)) {
+        if (bookedSet.has(dateKey(c.getFullYear(), c.getMonth(), c.getDate()))) return false;
+    }
+    return true;
 }
 
 function selectDate(key, d, price) {
